@@ -2192,8 +2192,7 @@
               { id: "pageArchetypes", type: "textarea", rows: 2 },
           ] },
           { doc: "visual", fields: [
-              { id: "illustration", type: "list", n: 3, min: 2 },
-              { id: "materiality", type: "list", n: 2, min: 2 },
+              { id: "references", type: "refs", optional: true },
           ] },
           { doc: "visual", fields: [
               { id: "graphicForms", type: "list", n: 4, min: 3 },
@@ -2660,67 +2659,6 @@
                     md: { en: "Emptiness is the main element: more than half the layout breathes." },
                   },
                 ],
-              },
-            ],
-          },
-          illustration: {
-            ui: "CardPicker",
-            def: "line",
-            items: [
-              {
-                id: "none",
-                label: { en: "None" },
-                hint: { en: "Photography only." },
-                visual: `<svg class="bmk-card-vis" viewBox="0 0 120 56" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="120" height="56" fill="${CO.bg}"/><path d="M28 18l14 20M42 18L28 38" stroke="${CO.soft}" stroke-width="3" stroke-linecap="round"/><text x="62" y="34" font-family="Georgia, serif" font-size="13" fill="${CO.soft}">—</text></svg>`,
-                md: { en: ["No illustration: the system relies on composition and material.", "—", "—"] },
-              },
-              {
-                id: "line",
-                label: { en: "Line" },
-                hint: { en: "Stroke drawing, no fill." },
-                visual: `<svg class="bmk-card-vis" viewBox="0 0 120 56" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="120" height="56" fill="${CO.bg}"/><circle cx="42" cy="28" r="13" fill="none" stroke="${CO.ink}" stroke-width="2"/><path d="M64 20h30M64 28h24M64 36h30" stroke="${CO.red}" stroke-width="2" stroke-linecap="round"/></svg>`,
-                md: { en: ["Line drawing, reserved for what an image would not explain.", "A single stroke weight, slightly irregular.", "Suggestive; no shading or volume."] },
-              },
-              {
-                id: "flat",
-                label: { en: "Flat" },
-                hint: { en: "Colour shapes, no outline." },
-                visual: `<svg class="bmk-card-vis" viewBox="0 0 120 56" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="120" height="56" fill="${CO.bg}"/><circle cx="40" cy="28" r="13" fill="${CO.red}"/><rect x="62" y="16" width="30" height="24" fill="${CO.ink}"/></svg>`,
-                md: { en: ["Flat illustration built from colour shapes, with no outline.", "No line: the shape defines the drawing.", "Simple shapes; little internal detail."] },
-              },
-              {
-                id: "hand",
-                label: { en: "Hand-drawn" },
-                hint: { en: "Loose, irregular stroke." },
-                visual: `<svg class="bmk-card-vis" viewBox="0 0 120 56" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="120" height="56" fill="${CO.bg}"/><path d="M26 34c4-14 13-19 21-14 7 5 4 16-3 17-6 1-9-5-5-9" fill="none" stroke="${CO.ink}" stroke-width="2.2" stroke-linecap="round"/><path d="M62 22c10-3 20-1 30 3" stroke="${CO.red}" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>`,
-                md: { en: ["Hand-drawn illustration, with a loose and visible stroke.", "An irregular stroke with varying pressure.", "Medium detail; imperfection is welcome."] },
-              },
-            ],
-          },
-          materiality: {
-            ui: "CardPicker",
-            def: "matte",
-            items: [
-              {
-                id: "matte",
-                label: { en: "Matte" },
-                hint: { en: "No shine, dry to the touch." },
-                visual: `<svg class="bmk-card-vis" viewBox="0 0 120 56" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="120" height="56" fill="${CO.bg}"/><rect x="22" y="14" width="76" height="28" fill="${CO.soft}"/></svg>`,
-                md: { en: ["Uncoated paper, warm in tone.", "A matte finish throughout; no varnish or lamination."] },
-              },
-              {
-                id: "gloss",
-                label: { en: "Gloss" },
-                hint: { en: "A surface that reflects." },
-                visual: `<svg class="bmk-card-vis" viewBox="0 0 120 56" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="120" height="56" fill="${CO.bg}"/><rect x="22" y="14" width="76" height="28" fill="${CO.ink}"/><path d="M30 42L52 14h12L42 42z" fill="${CO.bg}" opacity="0.35"/></svg>`,
-                md: { en: ["Glossy coated paper.", "A finish with controlled shine and reflection."] },
-              },
-              {
-                id: "textured",
-                label: { en: "Textured" },
-                hint: { en: "You can feel the relief." },
-                visual: `<svg class="bmk-card-vis" viewBox="0 0 120 56" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="120" height="56" fill="${CO.bg}"/><rect x="22" y="14" width="76" height="28" fill="${CO.soft}"/><path d="M26 20h68M26 26h68M26 32h68M26 38h68" stroke="${CO.bg}" stroke-width="1.6"/></svg>`,
-                md: { en: ["Paper with visible grain and body.", "Texture you can feel; relief and material."] },
               },
             ],
           },
@@ -3382,16 +3320,10 @@
                   "Physical references",
                 ],
                 fields: {
-                  illustration: {
-                    label: "Is there illustration?",
-                    hint: "If you do not use it, tick «None» and move on.",
-                    why: "Your own illustration sets you apart more than a bought photo.",
-                    rowLabels: ["Style", "Line quality", "Level of detail"],
-                  },
-                  materiality: {
-                    label: "Do surfaces look flat or textured?",
-                    why: "It adds depth without clutter: it affects backgrounds, cards and buttons.",
-                    rowLabels: ["Paper", "Texture"],
+                  references: {
+                    label: "Your illustrations & textures",
+                    hint: "Drop the *real files*: illustrations, icons, patterns, scans of your paper or textures. The AI places them in the design instead of drawing its own. If you have none, *leave it empty*.",
+                    why: "A description like «line drawing» never comes back the same; your own files can be used exactly as they are.",
                   },
                 },
               },
@@ -3460,8 +3392,7 @@
               colorRules: "Color rules",
               compositionGrid: "Composition",
               pageArchetypes: "Section archetypes",
-              illustration: "Illustration",
-              materiality: "Materiality",
+              references: "Illustration & texture files",
               graphicForms: "Graphic language",
               visualAvoid: "What to avoid",
 
@@ -3498,15 +3429,8 @@
                 "Low: one idea per screen",
                 "At least 30% of any layout",
               ],
-              illustration: [
-                "Sparse line drawing, only where a photograph cannot go",
-                "Single weight, slightly irregular",
-                "Suggestive; no rendering or shading",
-              ],
-              materiality: [
-                "Uncoated, warm white, 120–300 gsm",
-                "Matte throughout; no varnish or lamination",
-              ],
+              references:
+                "Three spot illustrations drawn in-house · a scan of the uncoated paper used in print",
               graphicForms: [
                 "Soft rectangles and full circles",
                 "None; texture does the work instead",
@@ -3528,7 +3452,9 @@
               folder: "references",
               unavailable: "not included",
               filesNote:
-                "Reference files are in the `references/` folder, next to this document.",
+                "These are the brand's own files, in the `references/` folder next to this document. Use them as they are in the design (illustrations, icons, backgrounds, textures); do not redraw them or invent new illustrations in another style.",
+              noFiles:
+                "None supplied. Do not invent illustrations or textures: let composition, type and colour carry the page.",
               accTitle: "Expandable lists — use this exact pattern",
               accWhen:
                 "Wherever the copy offers choices the reader picks between — questions and answers, plans, options, steps that can be folded away — stack them and let each one expand. Use the markup and CSS below as they are; style the head, the rule and the chevron with the tokens above so it matches the rest of the page.",
@@ -3643,11 +3569,13 @@
               zipFail: "Couldn't build the .zip; downloaded the .md only",
               storageFull: "Not enough browser storage to keep more previews",
               refsDrop:
-                "<em>Attach images or PDFs</em>: drop them here or click",
-              refsLimits: "Up to 6 files · max 10 MB each",
-              refsOr: "or write them",
-              refsNotePh: "What inspires you about it? (optional)",
-              refsCount: (n) => `${n} of 3 references`,
+                "<em>Drop your images here</em> or click to choose them",
+              refsLimits: "PNG, JPG, SVG or WebP · up to 6 files · max 10 MB each",
+              refsNotePh: "Where or how should it be used? (optional)",
+              refsCount: (n) => (n === 1 ? "1 image attached" : `${n} images attached`),
+              downloadZip: "Download .zip",
+              optionalBlock: "Optional",
+              copiedFiles: "Copied ✓ Your images are in the .zip download",
               paletteSlots: [
                 "Primary",
                 "Neutral",
@@ -3690,7 +3618,7 @@
                     "<b>Any AI:</b> paste the document at the start of the conversation.",
                   ],
                   files:
-                    "Since you attached references, also upload the images in the <b>references</b> folder.",
+                    "Since you attached images, also upload the ones in the <b>references</b> folder.",
                 },
                 {
                   t: "Ask for something specific",
@@ -3722,7 +3650,7 @@
               optSuggested: "suggested",
               optSuggestedToast: "Suggestion applied · you can change it",
               refsMax: "Maximum 6 files",
-              refsType: "Images or PDFs only",
+              refsType: "Images only",
               refsSize: "File too large (max 10 MB)",
               refsKeep:
                 "Original files are included in the .zip download as long as you don't close or reload the page.",
@@ -3735,7 +3663,7 @@
 
         /* Sello de versión: lo reescribe stamp.sh en cada despliegue, para
            saber de un vistazo qué build se está viendo. */
-        const BUILD = "20 Oct 2026 · 19:02";
+        const BUILD = "03 Dec 2026 · 15:59";
         const STORAGE_KEY = "ai-brand-os-v1";
 
         /* ---------- Helpers ---------- */
@@ -4064,19 +3992,13 @@
           refresh();
         }
 
-        /* Referencias: { texts: [...], files: [{ id, name, type, size, note, thumb }] } */
+        /* Imágenes del bloque 06: { files: [{ id, name, type, size, note, thumb }] } */
         function refsVal() {
           const v = state.references;
-          if (Array.isArray(v)) return { texts: v, files: [] };
-          return {
-            texts: Array.isArray(v && v.texts) ? v.texts : [],
-            files: Array.isArray(v && v.files) ? v.files : [],
-          };
+          return { files: Array.isArray(v && v.files) ? v.files : [] };
         }
-        const refsCount = () => {
-          const r = refsVal();
-          return clean(r.texts).length + r.files.length;
-        };
+        const refsCount = () => refsVal().files.length;
+        const hasFiles = () => refsCount() > 0;
         function refEntry(fl, i) {
           const safe = fl.name.replace(/[^\w.\-]+/g, "-"),
             base = `${T.md.folder}/${pad(i + 1)}-`;
@@ -4149,7 +4071,7 @@
                 !!(v[1] || "").trim()
               );
             case "refs":
-              return refsCount() >= (f.min || 3);
+              return refsCount() >= (f.min || 1);
             case "palette": {
               const o = state.colors || {};
               return PALETTE_KEYS.every(
@@ -4184,6 +4106,8 @@
             pct: Math.round((done / fs.length) * 100),
           };
         }
+        /* Un bloque sin preguntas obligatorias no muestra «0/0» */
+        const secCount = (p) => (p.total ? `${p.done}/${p.total}` : T.ui.optionalBlock);
         function overall() {
           let d = 0,
             t = 0;
@@ -4480,8 +4404,6 @@
             labelsOf("colorFunction"),
             labelsOf("compositionGrid", 2),
             labelsOf("graphicForms", 2),
-            labelsOf("illustration"),
-            labelsOf("materiality"),
           );
           const isnt = [].concat(
             labelsOf("visualAntiKeywords"),
@@ -4521,7 +4443,7 @@
           ${s.desc ? `<p class="bmk-desc ${line(3)}">${esc(noDot(plain(s.desc)))}</p>` : ""}
           <div class="bmk-inblock ${line(4)}">
             <div class="bmk-gauge">
-              <div class="bmk-inblock-top"><b>${esc(T.ui.inBlock)}</b><span data-sec-count style="display:inline-block">${p.done}/${p.total}</span></div>
+              <div class="bmk-inblock-top"><b>${esc(T.ui.inBlock)}</b><span data-sec-count style="display:inline-block">${secCount(p)}</span></div>
               <div class="bmk-bar ${p.done === p.total ? "is-done" : ""}" data-sec-bar><i style="width:${p.pct}%"></i></div>
             </div>
           </div>
@@ -4802,33 +4724,19 @@
             case "refs": {
               const r = refsVal(),
                 nFiles = r.files.length;
-              let last = -1;
-              r.texts.forEach((x, j) => {
-                if ((x || "").trim()) last = j;
-              });
-              const slots = Math.max(1, (f.min || 3) - nFiles, last + 1);
               const files = r.files
                 .map(
                   (fl) => `<div class="bmk-file" data-file="${fl.id}">
-            ${fl.thumb ? `<img class="bmk-thumb" src="${fl.thumb}" alt="">` : `<span class="bmk-thumb">${fl.type === "application/pdf" ? "PDF" : "IMG"}</span>`}
+            ${fl.thumb ? `<img class="bmk-thumb" src="${fl.thumb}" alt="">` : `<span class="bmk-thumb">IMG</span>`}
             <div class="bmk-file-meta"><div class="bmk-file-name">${esc(fl.name)}<small>${fmtSize(fl.size)}</small></div>
             <input class="bmk-input" data-f="${f.id}" data-t="refnote" data-id="${fl.id}" value="${esc(fl.note)}" placeholder="${esc(T.ui.refsNotePh)}" aria-label="${esc(T.ui.refsNotePh)}"></div>
             <button class="bmk-x" data-act="rmfile" data-id="${fl.id}" aria-label="${esc(T.ui.remove)} ${esc(fl.name)}">×</button></div>`,
                 )
                 .join("");
               c = `<label class="bmk-drop ${nFiles >= MAX_FILES ? "is-full" : ""}">
-            ${nFiles < MAX_FILES ? `<input type="file" multiple accept="image/*,application/pdf" data-f="${f.id}" data-t="file" hidden>` : ""}
+            ${nFiles < MAX_FILES ? `<input type="file" multiple accept="image/*" data-f="${f.id}" data-t="file" hidden>` : ""}
             <span class="bmk-drop-t">${T.ui.refsDrop}</span><small>${esc(T.ui.refsLimits)}</small></label>
           ${nFiles ? `<div class="bmk-files">${files}</div><p class="bmk-count">${esc(noDot(r.files.some((fl) => FILES.has(fl.id)) ? T.ui.refsKeep : T.ui.refsPreview))}</p>` : ""}
-          <div class="bmk-refs-or"><em>${esc(T.ui.refsOr)}</em></div>
-          <div class="bmk-list">${Array.from(
-            { length: slots },
-            (
-              _,
-              j,
-            ) => `<div class="bmk-list-row"><span class="bmk-list-n">${j + 1}</span>
-            <input class="bmk-input" data-f="${f.id}" data-t="reftext" data-k="${j}" value="${esc(r.texts[j])}" aria-label="${esc(f.label)} ${j + 1}"><span></span></div>`,
-          ).join("")}</div>
           <div class="bmk-count" data-refcount>${esc(T.ui.refsCount(refsCount()))}</div>`;
               break;
             }
@@ -4887,13 +4795,15 @@
         function docCard(doc, k) {
           const D = T.docs[doc],
             md = buildText(doc),
-            fileName = docFile(doc);
+            zip = hasFiles(),
+            fileName = zip ? `${docBase(doc)}.zip` : docFile(doc),
+            dl = zip ? T.ui.downloadZip : T.ui.download;
           return `<section class="bmk-doc ${line(4 + k)}">
         <div class="bmk-doc-bar">
-          <div class="bmk-doc-file"><span class="bmk-doc-icon">MD</span><div><b>${esc(fileName)}</b><small>${esc(D.meta)}</small></div></div>
+          <div class="bmk-doc-file"><span class="bmk-doc-icon">${zip ? "ZIP" : "MD"}</span><div><b>${esc(fileName)}</b><small>${esc(D.meta)}</small></div></div>
           <div class="bmk-doc-actions">
             <button class="bmk-btn" data-act="copy" data-doc="${doc}">${ICON_COPY}<span class="bmk-btn-t">${esc(T.ui.copyBtn)}</span></button>
-            <button class="bmk-btn bmk-btn--dark" data-act="download" data-doc="${doc}">${ICON_DOWN}<span class="bmk-btn-t">${esc(T.ui.download)}</span></button>
+            <button class="bmk-btn bmk-btn--dark" data-act="download" data-doc="${doc}">${ICON_DOWN}<span class="bmk-btn-t">${esc(dl)}</span></button>
           </div>
         </div>
         <pre class="bmk-pre" data-doc="${doc}" tabindex="0" aria-label="${esc(fileName)}">${esc(md)}</pre>
@@ -4914,10 +4824,10 @@
         <ol class="bmk-guide">
           <li class="${line(6)}"><span class="bmk-guide-n">1</span><h4>${esc(g[0].t)}</h4><p>${esc(noDot(g[0].p))}</p>
             <div class="bmk-guide-actions">
-              <button class="bmk-btn bmk-btn--ghost" data-act="download" data-doc="${DOCS[0].key}">${ICON_DOWN}<span class="bmk-btn-t">${esc(T.ui.download)}</span></button>
+              <button class="bmk-btn bmk-btn--ghost" data-act="download" data-doc="${DOCS[0].key}">${ICON_DOWN}<span class="bmk-btn-t">${esc(hasFiles() ? T.ui.downloadZip : T.ui.download)}</span></button>
             </div></li>
           <li class="${line(7)}"><span class="bmk-guide-n">2</span><h4>${esc(g[1].t)}</h4><p>${esc(noDot(g[1].p))}</p>
-            <ul>${g[1].list.map((x) => `<li>${noDot(x)}</li>`).join("")}</ul></li>
+            <ul>${g[1].list.map((x) => `<li>${noDot(x)}</li>`).join("")}${hasFiles() ? `<li>${noDot(g[1].files)}</li>` : ""}</ul></li>
           <li class="${line(8)}"><span class="bmk-guide-n">3</span><h4>${esc(g[2].t)}</h4><p>${esc(noDot(g[2].p))}</p>
             <div class="bmk-prompt">${T.ui.prompts.map((x, k) => `<button data-act="copyprompt" data-k="${k}"><i>“${esc(x)}”</i><span class="bmk-btn-t">${esc(T.ui.copyBtn)}</span></button>`).join("")}</div></li>
         </ol>
@@ -5058,15 +4968,13 @@
             }
             case "refs": {
               const r = refsVal();
-              const items = clean(r.texts).concat(
-                r.files.map((fl, i) => {
-                  const e = refEntry(fl, i),
-                    note = (fl.note || "").trim();
-                  return `${T.md.file} ${e.path ? `\`${e.path}\`` : `${fl.name} (${T.md.unavailable})`}${note ? ` — ${note}` : ""}`;
-                }),
-              );
-              if (!items.length) return null;
-              return `**${L}:**\n${items.map((x, i) => `${i + 1}. ${x}`).join("\n")}${r.files.length ? `\n\n_${T.md.filesNote}_` : ""}`;
+              if (!r.files.length) return `**${L}:** ${T.md.noFiles}`;
+              const items = r.files.map((fl, i) => {
+                const e = refEntry(fl, i),
+                  note = (fl.note || "").trim();
+                return `${T.md.file} ${e.path ? `\`${e.path}\`` : `${fl.name} (${T.md.unavailable})`}${note ? ` — ${note}` : ""}`;
+              });
+              return `**${L}:**\n${items.map((x, i) => `${i + 1}. ${x}`).join("\n")}\n\n_${T.md.filesNote}_`;
             }
             case "palette": {
               const o = state.colors || {};
@@ -5333,10 +5241,7 @@
               toast(T.ui.refsMax);
               break;
             }
-            if (
-              !/^image\//.test(file.type) &&
-              file.type !== "application/pdf"
-            ) {
+            if (!/^image\//.test(file.type)) {
               toast(T.ui.refsType);
               continue;
             }
@@ -5394,18 +5299,36 @@
           a.remove();
           setTimeout(() => URL.revokeObjectURL(url), 60000);
         }
-        const docFile = (doc) =>
-          `${DOCS.find((d) => d.key === doc).slug}-${lang}.md`;
+        const docBase = (doc) =>
+          `${DOCS.find((d) => d.key === doc).slug}-${lang}`;
+        const docFile = (doc) => `${docBase(doc)}.md`;
 
-        /* Un documento suelto en .md */
-        function downloadDoc(doc) {
+        /* El .md suelto, o un .zip con el .md y la carpeta de imágenes */
+        async function downloadDoc(doc) {
           if (!T.docs[doc]) return toast(T.ui.zipFail);
-          saveBlob(
-            new Blob([buildText(doc)], {
-              type: "text/markdown;charset=utf-8",
-            }),
-            docFile(doc),
-          );
+          const md = buildText(doc),
+            files = refsVal().files;
+          const mdBlob = new Blob([md], {
+            type: "text/markdown;charset=utf-8",
+          });
+          if (!files.length) return saveBlob(mdBlob, docFile(doc));
+          try {
+            const JSZip = await loadZip(),
+              zip = new JSZip();
+            zip.file(docFile(doc), md);
+            files.forEach((fl, i) => {
+              const e = refEntry(fl, i);
+              if (e.path)
+                zip.file(e.path, e.data, e.base64 ? { base64: true } : {});
+            });
+            saveBlob(
+              await zip.generateAsync({ type: "blob" }),
+              `${docBase(doc)}.zip`,
+            );
+          } catch (e) {
+            saveBlob(mdBlob, docFile(doc));
+            toast(T.ui.zipFail);
+          }
         }
 
         /* ---------- UI helpers ---------- */
@@ -5513,7 +5436,7 @@
             }
           });
           const cnt = root.querySelector("[data-sec-count]"),
-            txt = `${p.done}/${p.total}`;
+            txt = secCount(p);
           if (cnt && cnt.textContent !== txt) {
             cnt.textContent = txt;
             replay([cnt]);
@@ -5686,10 +5609,6 @@
             const a = Array.isArray(state[id]) ? state[id] : [];
             a[+t.dataset.k] = t.value;
             state[id] = a;
-          } else if (ty === "reftext") {
-            const r = refsVal();
-            r.texts[+t.dataset.k] = t.value;
-            state.references = r;
           } else if (ty === "refnote") {
             const r = refsVal(),
               fl = r.files.find((x) => x.id === t.dataset.id);
@@ -5931,6 +5850,7 @@
               const doc = b.dataset.doc || DOCS[0].key;
               if (await copyText(buildText(doc))) {
                 flash(b, T.ui.copiedBtn);
+                if (hasFiles()) toast(T.ui.copiedFiles);
               } else {
                 selectNode(root.querySelector(`.bmk-pre[data-doc="${doc}"]`));
                 toast(T.ui.manualCopy);
@@ -5947,7 +5867,7 @@
               break;
             }
             case "download":
-              downloadDoc(b.dataset.doc || DOCS[0].key);
+              await downloadDoc(b.dataset.doc || DOCS[0].key);
               flash(b, T.ui.downloadedBtn);
               break;
             case "browse": {
