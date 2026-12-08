@@ -4108,7 +4108,7 @@
 
         /* Sello de versión: lo reescribe stamp.sh en cada despliegue, para
            saber de un vistazo qué build se está viendo. */
-        const BUILD = "08 Dec 2026 · 21:35";
+        const BUILD = "08 Dec 2026 · 22:52";
         const STORAGE_KEY = "ai-brand-os-v1";
 
         /* ---------- Helpers ---------- */
@@ -5895,7 +5895,7 @@
             .map((x) => x.charAt(0).toLowerCase() + x.slice(1));
           if (avoid.length) lines.push(B.avoid(avoid.join("; ") + "."));
           return [
-            `## ${m.title}`,
+            `**${m.title}**`,
             "",
             m.intro,
             "",
@@ -6097,7 +6097,7 @@
             }
           });
           if (!any) out.push("", T.md.empty);
-          out.push("", "---", "", structureSpec(!!src));
+          out.push("", "---", "", structureSpec(!!src), "", motionMD(T.motion));
           if (any && pending.length)
             out.push(
               "",
@@ -6110,7 +6110,6 @@
               pending.map((x) => `- ${x}`).join("\n"),
             );
           out.push("", "---", "", responsiveSpec());
-          out.push("", "---", "", motionMD(T.motion));
           out.push(
             "",
             "---",
