@@ -3862,7 +3862,7 @@
               intro:
                 "Every page built from this document moves with this language: elegant, minimal, editorial, cinematic and fluid. Animation supports the design, it never competes with it.",
               reference:
-                "Reference for the motion language, not for design or content: madeinevolve.com/services",
+                "Reference for the motion language, not for design or content: madeinevolve.com/services · simplestudio.is · pda.archi/en",
               brandTitle: "How this brand translates into motion",
               brand: {
                 territory: (v) => `**Visual world → character of the motion:** ${v}`,
@@ -3902,6 +3902,7 @@
                     "Headlines reveal line by line, bottom to top, inside an overflow-hidden container.",
                     "Progressive opacity, stagger between lines and a soft, natural easing.",
                     "Triggered on entering the viewport, keeping reading completely fluid.",
+                    "In long editorial paragraphs, lines can fill in one by one as the reader scrolls (a line mask tied to the scroll), never faster than reading.",
                   ],
                 },
                 {
@@ -3910,12 +3911,14 @@
                     "Titles, paragraphs and images reveal as they enter the viewport (GSAP ScrollTrigger if it fits the project).",
                     "Sections enter in sequence with stagger: never everything at once, always with visual hierarchy.",
                     "Images reveal with clip-path, with smooth transitions between content blocks.",
+                    "Smooth, weighted inertial scroll on desktop (Lenis or the project's own); native scroll on touch devices and with reduced motion.",
                   ],
                 },
                 {
                   t: "Images",
                   items: [
                     "Vertical or horizontal mask reveal with an initial scale from 1.05 to 1.",
+                    "Large images can open from an inset frame to full bleed as they scroll into view, the image settling from 1.1 to 1 inside the mask.",
                     "Very subtle inner motion and light parallax only where it makes sense.",
                     "A very subtle zoom on hover for interactive images. No distortion, exaggerated movement or artificial effects.",
                   ],
@@ -3953,7 +3956,7 @@
               techTitle: "Technical requirements",
               tech: [
                 "Before animating, analyze the project structure and don't alter the design unnecessarily.",
-                "Reuse the existing animation system; if there isn't a suitable one, use GSAP + ScrollTrigger (or Framer Motion if already installed). Don't install several libraries for the same job.",
+                "Reuse the existing animation system; if there isn't a suitable one, use GSAP + ScrollTrigger (with SplitText for line reveals) and Lenis for smooth scroll (or Framer Motion if already installed). Don't install several libraries for the same job.",
                 "Centralize durations and easings and build reusable components and utilities.",
                 "Respect prefers-reduced-motion and keep the mobile experience excellent.",
                 "Animate transform, opacity and clip-path: no layout shifts or performance issues.",
