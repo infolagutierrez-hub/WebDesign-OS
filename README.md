@@ -1,6 +1,6 @@
 # WebDesign-OS
 
-**Brandbook OS generator** — cuestionario guiado que convierte tus respuestas en un `.md` de marca listo para dar contexto a una IA.
+**Visual Generator** — cuestionario guiado que convierte tus respuestas en un `.md` de marca listo para dar contexto a una IA.
 
 ## 🔗 Abrir la herramienta
 
